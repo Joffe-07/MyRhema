@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#15142d">
+<title>MyRhema — Faith Community</title>
+<style>
+:root{
+  --bg:#0b0b20;--panel:#15152d;--panel2:#1c1c38;--line:#3b3b5b;
+  --text:#f8f8ff;--muted:#b9b8ca;--purple:#9b45ea;--blue:#2f64f5;
+  --accent:linear-gradient(100deg,#a63be8,#2d63f6);
+  --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 20% 15%,#31206e 0,#11112b 35%,#070714 100%);color:var(--text)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#fff;color:#111;padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:100}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* LOGIN */
+#auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero{position:relative;display:flex;align-items:center;justify-content:center;padding:55px;background:
+ radial-gradient(circle at 50% 34%,rgba(176,79,255,.55),transparent 27%),
+ linear-gradient(180deg,rgba(11,5,40,.15),rgba(3,5,20,.88)),
+ linear-gradient(135deg,#2a185d,#0b1229 62%,#071322)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 12%,#fff 0 1px,transparent 2px),radial-gradient(circle at 82% 22%,#fff 0 1px,transparent 2px),radial-gradient(circle at 68% 65%,#fff 0 1px,transparent 2px);background-size:160px 130px,230px 180px,190px 170px;opacity:.35}
+.hero-inner{position:relative;text-align:center;max-width:520px}
+.cross{font-size:105px;line-height:.8;text-shadow:0 0 28px #fff,0 0 65px #9c4dff}
+.book{font-size:90px;margin-top:-12px;filter:drop-shadow(0 0 14px #b46dff)}
+.brand{font-family:Georgia,serif;font-weight:800;font-size:64px;margin:18px 0 8px;background:linear-gradient(90deg,#fff,#b86bff);-webkit-background-clip:text;color:transparent}
+.tagline{font-size:21px;line-height:1.5}
+.quote{margin:42px auto 0;padding:24px;text-align:left;border:1px solid #666080;border-radius:18px;background:rgba(40,34,70,.55);backdrop-filter:blur(8px);max-width:360px}
+.quote b{font-size:34px;color:#b86cff}.quote p{margin:0 0 10px;font-size:18px;line-height:1.5}.quote small{color:#d7c8ed}
+.auth-side{display:flex;align-items:center;justify-content:center;padding:40px;background:radial-gradient(circle at 50% 50%,#222244,#0e0e22 70%)}
+.auth-card{width:min(520px,100%);padding:42px;border:1px solid #454561;border-radius:28px;background:rgba(18,18,39,.86);box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.auth-card h1{margin:0;text-align:center;font-size:34px}.sub{text-align:center;color:var(--muted);margin:8px 0 30px}
+.field{position:relative;margin:13px 0}.field input{width:100%;padding:17px 48px 17px 54px;background:#111126;border:1px solid #57576f;border-radius:14px;color:#fff;outline:none;transition:.2s}.field input:focus{border-color:#a95aff;box-shadow:0 0 0 3px #9a48ea22}
+.ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:20px;color:#aaa}
+.eye{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;color:#aaa}
+.auth-row{display:flex;justify-content:space-between;align-items:center;margin:14px 0 25px;color:var(--muted);font-size:14px}
+.auth-row a,.switch a{color:#bd70ff;cursor:pointer}.check{display:flex;gap:8px;align-items:center}
+.primary{width:100%;padding:16px;border-radius:13px;background:var(--accent);color:white;font-weight:800;font-size:19px;box-shadow:0 8px 25px #7c3cff33;transition:.2s}.primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.divider{display:flex;align-items:center;gap:14px;color:#aaa;margin:26px 0}.divider:before,.divider:after{content:"";height:1px;background:#44445d;flex:1}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:12px}.social{padding:13px;border:1px solid #55556b;border-radius:12px;background:#14142b;color:#fff}
+.switch{text-align:center;color:#aaa;margin:24px 0 0}
+.error{color:#ff8e9e;font-size:13px;min-height:18px;margin-top:6px}
+/* APP */
+#app{min-height:100vh;background:radial-gradient(circle at 50% -20%,#292052,#0c0c1d 55%)}
+.topbar{height:72px;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:22px;padding:0 22px;background:linear-gradient(90deg,#6330b7,#354ed0);border-bottom:1px solid #ffffff22}
+.logo-mini{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.logo-mini .mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#160d2b;border:2px solid #c97aff;font-size:20px}
+.menu-toggle{display:none;background:none;color:white;font-size:24px}.top-search{flex:1;max-width:430px}.top-search input{width:100%;padding:12px 18px;border-radius:22px;border:1px solid #ffffff38;background:#16152eaa;color:white;outline:none}.top-actions{margin-left:auto;display:flex;align-items:center;gap:12px}.icon-btn{width:42px;height:42px;border-radius:12px;background:#ffffff10;color:#fff;font-size:19px}.user-chip{display:flex;align-items:center;gap:9px;padding-left:8px}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d5b95c,#5d47db);color:#fff;font-weight:800;border:2px solid #fff}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 290px;gap:20px;max-width:1400px;margin:auto;padding:20px}
+.sidebar,.rightbar{background:#111126aa;border:1px solid #343451;border-radius:18px;padding:14px;height:max-content;position:sticky;top:92px}
+.nav{display:flex;align-items:center;gap:13px;padding:13px;border-radius:11px;color:#ddd;margin-bottom:5px;background:none;width:100%;text-align:left}.nav:hover,.nav.active{background:linear-gradient(90deg,#7b37d2,#345ee8);color:#fff}
+.nav .nicon{width:24px;text-align:center}
+.verse-card{margin-top:25px;border-radius:15px;padding:22px 15px;background:linear-gradient(180deg,#5c2c7d,#182c55);text-align:center;line-height:1.5}
+.main{min-width:0}.composer,.section-card,.feed-card{background:linear-gradient(145deg,#19192f,#121225);border:1px solid #363652;border-radius:18px;box-shadow:0 10px 30px #0002}
+.composer{padding:16px}.composer-top{display:flex;gap:12px}.composer textarea{flex:1;resize:none;min-height:58px;border:1px solid #46465f;background:#111126;color:#fff;border-radius:14px;padding:15px;outline:none}.composer textarea:focus{border-color:#a54eff}.composer-tools{display:flex;align-items:center;gap:12px;margin-top:12px}.tool{background:none;color:#bbb;font-size:20px}.counter{margin-left:auto;color:#777;font-size:13px}.post-btn{padding:11px 25px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.section-head h2{margin:0;font-size:21px}.muted{color:#a8a7bb}.stories{display:flex;gap:10px;overflow:auto;padding-bottom:5px}.story{min-width:105px;height:150px;border:1px solid #41415b;border-radius:15px;background:linear-gradient(180deg,#282842,#17172b);padding:8px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}.story .savatar{width:56px;height:56px;border-radius:50%;margin:auto auto 10px;display:grid;place-items:center;border:3px solid #a94eff;background:#24243d;font-weight:800}.story.add .savatar{font-size:30px;background:linear-gradient(135deg,#8d42e9,#315ff2)}.story strong{font-size:14px}.story small{color:#aaa;margin-top:3px}
+.feed-card{margin-top:12px;padding:16px}.feed-head{display:flex;gap:11px;align-items:center}.feed-head .avatar{width:44px;height:44px}.feed-meta strong{display:block}.feed-meta small{color:#8f8ea3}.more{margin-left:auto;background:none;color:#aaa;font-size:20px}.feed-text{font-size:16px;line-height:1.55;margin:15px 2px}.feed-actions{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #34344d;margin:14px -16px -16px}.feed-actions button{background:none;color:#bbb;padding:13px;border-right:1px solid #34344d}.feed-actions button:last-child{border:0}.feed-actions button:hover{color:#fff;background:#ffffff08}
+.profile-card{padding:20px;text-align:center}.cover{height:90px;border-radius:14px;background:linear-gradient(135deg,#462073,#334da6);margin:-20px -20px 0}.profile-card .avatar{width:86px;height:86px;margin:-43px auto 8px;border:4px solid #19192f;font-size:24px}.profile-card h2{margin:6px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0}.stats b{display:block;font-size:18px}.stats span{color:#999;font-size:11px}.edit{width:100%;padding:11px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+.top-verses{margin-top:14px;padding:16px}.verse{padding:12px 0;border-bottom:1px solid #34344d}.verse:last-child{border:0}.verse b{font-size:13px}.verse p{margin:4px 0 0;color:#aaa;font-size:12px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:80}.modal.open{display:flex}.modal-box{width:min(480px,100%);background:#17172d;border:1px solid #4c4c69;border-radius:20px;padding:24px}.modal-box h2{margin-top:0}.modal-box textarea,.modal-box input{width:100%;padding:13px;border-radius:12px;background:#0e0e21;border:1px solid #4a4a65;color:#fff;margin:8px 0;outline:none}.modal-actions{display:flex;gap:10px;margin-top:12px}.secondary{padding:11px 16px;border-radius:10px;background:#2b2b46;color:#fff}
+.empty{text-align:center;color:#8f8ea3;padding:30px}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:760px){
+ #auth{grid-template-columns:1fr}.hero{display:none}.auth-side{padding:22px 15px;min-height:100vh}.auth-card{padding:28px 20px;border-radius:22px}
+ .topbar{height:64px;padding:0 12px;gap:10px}.menu-toggle{display:block}.top-search{display:none}.top-actions .label{display:none}.top-actions{gap:5px}
+ .layout{display:block;padding:12px}.sidebar{position:fixed;left:10px;right:10px;bottom:10px;top:auto;z-index:50;display:flex;justify-content:space-around;padding:7px;border-radius:17px;background:#18182eec;backdrop-filter:blur(15px)}.sidebar .nav{width:auto;margin:0;padding:9px 11px;flex-direction:column;gap:2px;font-size:10px}.sidebar .nav span:last-child{display:block}.sidebar .verse-card{display:none}
+ .main{padding-bottom:90px}.profile-card{display:none}.composer{margin-top:4px}.stories{margin-right:-12px}.story{min-width:100px;height:140px}
+}
+</style>
+</head>
+<body>
+
+<section id="auth">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="cross">✝</div><div class="book">⌁</div>
+      <div class="brand">MyRhema</div>
+      <div class="tagline">Connect with your fellow Christians.<br>Share the Word.</div>
+      <div class="quote"><b>“</b><p>Your word is a lamp to my feet and a light to my path.</p><small>Psalms 119:105</small></div>
+    </div>
+  </div>
+  <div class="auth-side">
+    <form class="auth-card" id="loginForm">
+      <h1>Welcome Back!</h1><p class="sub">Sign in to continue to MyRhema</p>
+      <div class="field"><span class="ico">♙</span><input id="loginUser" autocomplete="username" placeholder="Username" required></div>
+      <div class="field"><span class="ico">▣</span><input id="loginPass" type="password" autocomplete="current-password" placeholder="Password" required><button class="eye" type="button" onclick="togglePass('loginPass',this)">◉</button></div>
+      <div class="auth-row"><label class="check"><input type="checkbox" id="remember"> Remember me</label><a onclick="forgotPassword()">Forgot password?</a></div>
+      <div class="error" id="loginError"></div>
+      <button class="primary">Log In</button>
+      <div class="divider">or continue with</div>
+      <div class="socials"><button type="button" class="social" onclick="demoLogin('Google')">🌈 Google</button><button type="button" class="social" onclick="demoLogin('Facebook')">🔵 Facebook</button></div>
+      <p class="switch">Don't have an account? <a onclick="showRegister()">Create Account</a></p>
+    </form>
+
+    <form class="auth-card hidden" id="registerForm">
+      <h1>Create Account</h1><p class="sub">Join the MyRhema faith community</p>
+      <div class="field"><span class="ico">♙</span><input id="regName" placeholder="Display name" required></div>
+      <div class="field"><span class="ico">@</span><input id="regUser" placeholder="Username" required></div>
+      <div class="field"><span class="ico">▣</span><input id="regPass" type="password" placeholder="Password (6+ characters)" minlength="6" required></div>
+      <div class="error" id="regError"></div>
+      <button class="primary">Create Account</button>
+      <p class="switch">Already have an account? <a onclick="showLogin()">Log In</a></p>
+    </form>
+  </div>
+</section>
+
+<section id="app" class="hidden">
+  <header class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="logo-mini"><span class="mark">✝</span> MyRhema</div>
+    <div class="top-search"><input id="searchInput" placeholder="Search people, posts, or Bible verses..." oninput="searchPosts()"></div>
+    <div class="top-actions"><button class="icon-btn" onclick="notify()">🔔</button><button class="icon-btn" onclick="toast('Messages coming soon')">💬</button><div class="user-chip"><div class="avatar" id="topAvatar">A</div><span class="label" id="topName">Admin</span></div></div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <button class="nav active" onclick="setSection('home',this)"><span class="nicon">⌂</span><span>Home</span></button>
+      <button class="nav" onclick="focusSearch(this)"><span class="nicon">⌕</span><span>Search</span></button>
+      <button class="nav" onclick="toast('Bible reader is ready for your Bible data/API')"><span class="nicon">▣</span><span>Bible</span></button>
+      <button class="nav" onclick="toast('Saved verses will appear here')"><span class="nicon">♡</span><span>Saved Verses</span></button>
+      <button class="nav" onclick="toast('Messaging center coming next')"><span class="nicon">◌</span><span>Messages</span></button>
+      <button class="nav" onclick="notify()"><span class="nicon">♧</span><span>Notifications</span></button>
+      <button class="nav" onclick="openProfile()"><span class="nicon">♙</span><span>Profile</span></button>
+      <button class="nav" onclick="toast('Settings panel coming next')"><span class="nicon">⚙</span><span>Settings</span></button>
+      <button class="nav" onclick="logout()"><span class="nicon">↪</span><span>Log Out</span></button>
+      <div class="verse-card">“I can do all things through Christ who strengthens me.”<br><small>Philippians 4:13</small></div>
+    </aside>
+
+    <main class="main">
+      <div class="composer">
+        <div class="composer-top"><div class="avatar" id="composerAvatar">A</div><textarea id="postText" maxlength="500" placeholder="Share your thoughts..."></textarea></div>
+        <div class="composer-tools"><button class="tool" onclick="toast('Photo upload can be connected to a backend later')">▧</button><button class="tool" onclick="insertEmoji()">☺</button><button class="tool" onclick="insertVerse()">📖</button><span class="counter" id="counter">0/500</span><button class="post-btn" onclick="createPost()">Post</button></div>
+      </div>
+
+      <div class="section-head"><h2>Stories</h2><button class="tool" onclick="openStoryModal()">View all</button></div>
+      <div class="stories" id="stories"></div>
+
+      <div class="section-head"><h2>Feeds</h2><span class="muted">Most Recent ▾</span></div>
+      <div id="feed"></div>
+    </main>
+
+    <aside class="rightbar">
+      <div class="profile-card"><div class="cover"></div><div class="avatar" id="profileAvatar">A</div><h2 id="profileName">Admin</h2><div class="muted" id="profileHandle">@admin</div><p class="muted" id="profileBio">Trust in the Lord with all your heart.</p><div class="stats"><div><b id="statPosts">0</b><span>Posts</span></div><div><b>156</b><span>Followers</span></div><div><b>48</b><span>Following</span></div></div><button class="edit" onclick="openProfile()">Edit Profile</button></div>
+      <div class="section-card top-verses"><div class="section-head" style="margin:0 0 8px"><h2>Top Verses</h2><span class="muted">View all</span></div><div class="verse"><b>Philippians 4:13</b><p>I can do all things through Christ who strengthens me.</p></div><div class="verse"><b>Jeremiah 29:11</b><p>For I know the plans I have for you...</p></div><div class="verse"><b>Matthew 5:16</b><p>Let your light shine before others.</p></div></div>
+    </aside>
+  </div>
+</section>
+
+<div class="modal" id="storyModal"><div class="modal-box"><h2>Add a Story</h2><input id="storyName" placeholder="Story title"><textarea id="storyText" maxlength="120" placeholder="Share a short thought..."></textarea><div class="modal-actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="addStory()">Add Story</button></div></div></div>
+<div class="modal" id="profileModal"><div class="modal-box"><h2>Edit Profile</h2><input id="editName" placeholder="Display name"><input id="editBio" placeholder="Bio"><div class="modal-actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveProfile()">Save</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const seedPosts=[
+ {id:1,user:"Developer",text:"We cannot Outsinned HIS GRACE. Therefore, Repent while there's still time.",likes:89,comments:12},
+ {id:2,user:"Prado",text:"Dont settle for less. Settle those things that makes you bless and glorifies the LORD.",likes:24,comments:4}
+];
+const seedStories=[["David","The Lord is my shepherd."],["Moses","The Lord will fight for you."],["Jesus","I am always with you."],["Joshua","Be strong and courageous."]];
+let currentUser=JSON.parse(localStorage.getItem("myrhemaUser")||"null");
+let posts=JSON.parse(localStorage.getItem("myrhemaPosts")||"null")||seedPosts;
+let stories=JSON.parse(localStorage.getItem("myrhemaStories")||"null")||seedStories.map((x,i)=>({id:i+1,name:x[0],text:x[1]}));
+
+function $(id){return document.getElementById(id)}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function togglePass(id,b){const i=$(id);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"◉":"◌"}
+function showRegister(){$("loginForm").classList.add("hidden");$("registerForm").classList.remove("hidden")}
+function showLogin(){$("registerForm").classList.add("hidden");$("loginForm").classList.remove("hidden")}
+function demoLogin(provider){currentUser={name:provider+" User",username:provider.toLowerCase()+"user",bio:"Walking by faith every day."};saveSession();openApp();toast("Signed in with "+provider+" (demo)")}
+$("registerForm").addEventListener("submit",e=>{e.preventDefault();let name=$("regName").value.trim(),u=$("regUser").value.trim().toLowerCase(),p=$("regPass").value;if(p.length<6){$("regError").textContent="Password must be at least 6 characters.";return}currentUser={name,username:u,bio:"Trust in the Lord with all your heart."};localStorage.setItem("myrhemaAccount",JSON.stringify({username:u,password:p,name,bio:currentUser.bio}));saveSession();openApp();toast("Welcome to MyRhema!")});
+$("loginForm").addEventListener("submit",e=>{e.preventDefault();let u=$("loginUser").value.trim().toLowerCase(),p=$("loginPass").value;let acc=JSON.parse(localStorage.getItem("myrhemaAccount")||"null");if(!acc){if(u==="admin"&&p==="admin"){currentUser={name:"Admin",username:"admin",bio:"Trust in the Lord with all your heart."};saveSession();openApp();return}$("loginError").textContent="No account found. Create an account first.";return}if(u!==acc.username||p!==acc.password){$("loginError").textContent="Incorrect username or password.";return}currentUser={name:acc.name,username:acc.username,bio:acc.bio};saveSession();openApp()});
+function saveSession(){localStorage.setItem("myrhemaUser",JSON.stringify(currentUser))}
+function openApp(){$("auth").classList.add("hidden");$("app").classList.remove("hidden");renderAll()}
+function logout(){localStorage.removeItem("myrhemaUser");currentUser=null;$("app").classList.add("hidden");$("auth").classList.remove("hidden");showLogin();$("loginPass").value="";toast("You have logged out")}
+function forgotPassword(){toast("For this standalone version, create a new account if you forgot your demo password.")}
+function renderAll(){let name=currentUser.name||"Admin",initial=name.charAt(0).toUpperCase();$("topName").textContent=name;$("profileName").textContent=name;$("profileHandle").textContent="@"+currentUser.username;$("profileBio").textContent=currentUser.bio||"Walking by faith.";["topAvatar","composerAvatar","profileAvatar"].forEach(id=>$(id).textContent=initial);renderStories();renderFeed()}
+function renderStories(){let el=$("stories");el.innerHTML=`<div class="story add" onclick="openStoryModal()"><div class="savatar">+</div><strong>Add Story</strong><small>Your story</small></div>`+stories.map(s=>`<div class="story" onclick="viewStory(${s.id})"><div class="savatar">${escapeHtml(s.name[0])}</div><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.text).slice(0,22)}</small></div>`).join("")}
+function renderFeed(list=posts){$("statPosts").textContent=posts.filter(p=>p.user===currentUser.name).length;let el=$("feed");if(!list.length){el.innerHTML='<div class="empty">No posts found.</div>';return}el.innerHTML=list.map(p=>`<article class="feed-card"><div class="feed-head"><div class="avatar">${escapeHtml(p.user[0])}</div><div class="feed-meta"><strong>${escapeHtml(p.user)} ${p.user===currentUser.name?"👑":""}</strong><small>${p.time||"Recently"} · 🌐</small></div><button class="more" onclick="deletePost(${p.id})">⋯</button></div><div class="feed-text">${escapeHtml(p.text).replace(/\n/g,"<br>")}</div><div class="muted">👍 ❤️ ${p.likes||0} &nbsp;&nbsp; ${p.comments||0} Comments</div><div class="feed-actions"><button onclick="likePost(${p.id})">♡ Like</button><button onclick="commentPost(${p.id})">▢ Comment</button><button onclick="sharePost(${p.id})">♧ Share</button></div></article>`).join("")}
+function createPost(){let text=$("postText").value.trim();if(!text){toast("Write something first.");return}posts.unshift({id:Date.now(),user:currentUser.name,text,likes:0,comments:0,time:"Just now"});localStorage.setItem("myrhemaPosts",JSON.stringify(posts));$("postText").value="";$("counter").textContent="0/500";renderFeed();toast("Your post was published!")}
+$("postText").addEventListener("input",e=>$("counter").textContent=e.target.value.length+"/500");
+function likePost(id){let p=posts.find(x=>x.id===id);if(p){p.likes=(p.likes||0)+1;localStorage.setItem("myrhemaPosts",JSON.stringify(posts));renderFeed()}}
+function commentPost(id){let p=posts.find(x=>x.id===id);let c=prompt("Write a comment:");if(c&&p){p.comments=(p.comments||0)+1;localStorage.setItem("myrhemaPosts",JSON.stringify(posts));toast("Comment added")}}
+function sharePost(id){let p=posts.find(x=>x.id===id);if(navigator.share)navigator.share({title:"MyRhema",text:p.text});else{navigator.clipboard?.writeText(p.text);toast("Post copied to clipboard")}}
+function deletePost(id){let p=posts.find(x=>x.id===id);if(!p||p.user!==currentUser.name){toast("You can only delete your own posts.");return}if(confirm("Delete this post?")){posts=posts.filter(x=>x.id!==id);localStorage.setItem("myrhemaPosts",JSON.stringify(posts));renderFeed()}}
+function openStoryModal(){$("storyModal").classList.add("open")}
+function addStory(){let n=$("storyName").value.trim()||currentUser.name,t=$("storyText").value.trim();if(!t){toast("Add a story message.");return}stories.unshift({id:Date.now(),name:n,text:t});localStorage.setItem("myrhemaStories",JSON.stringify(stories));$("storyName").value="";$("storyText").value="";closeModal();renderStories();toast("Story added!")}
+function viewStory(id){let s=stories.find(x=>x.id===id);if(s)alert(s.name+"\\n\\n"+s.text)}
+function openProfile(){$("editName").value=currentUser.name;$("editBio").value=currentUser.bio||"";$("profileModal").classList.add("open")}
+function saveProfile(){let n=$("editName").value.trim();if(!n){toast("Name is required.");return}currentUser.name=n;currentUser.bio=$("editBio").value.trim();saveSession();let acc=JSON.parse(localStorage.getItem("myrhemaAccount")||"null");if(acc){acc.name=currentUser.name;acc.bio=currentUser.bio;localStorage.setItem("myrhemaAccount",JSON.stringify(acc))}closeModal();renderAll();toast("Profile updated")}
+function closeModal(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))}
+function insertEmoji(){let t=$("postText");t.value+=" 🙏";t.focus();t.dispatchEvent(new Event("input"))}
+function insertVerse(){let t=$("postText");t.value+="\\n“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105";t.focus();t.dispatchEvent(new Event("input"))}
+function notify(){toast("You're all caught up!")}
+function focusSearch(){if(window.innerWidth<=760){toast("Use the search icon in the top bar on desktop.")}else{$("searchInput").focus()}}
+function searchPosts(){let q=$("searchInput").value.trim().toLowerCase();renderFeed(q?posts.filter(p=>(p.user+" "+p.text).toLowerCase().includes(q)):posts)}
+function setSection(section,btn){document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));btn?.classList.add("active");if(section==="home")window.scrollTo({top:0,behavior:"smooth"})}
+function toggleSidebar(){$("sidebar").classList.toggle("hidden")}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+if(currentUser)openApp();
+</script>
+</body>
+</html>
